@@ -22,8 +22,12 @@ Phase 1 scope: M1 (compass init), M2 (compass preflight), M5 (compass retro), M9
 |---|---|
 | `src/cli/` | CLI entry points and command definitions |
 | `src/modules/m1-claudemd/` | CLAUDE.md questionnaire + generator |
-| `src/modules/m2-preflight/` | Session pre-flight |
-| `src/modules/m5-retro/` | Session retrospective |
+| `src/modules/m2-preflight/` | Session pre-flight (scaffolded) |
+| `src/modules/m3-context/` | Context management (scaffolded) |
+| `src/modules/m4-writer-reviewer/` | Writer/reviewer loop (scaffolded) |
+| `src/modules/m5-retro/` | Session retrospective (scaffolded) |
+| `src/modules/m7-decomposition/` | Task decomposition (scaffolded) |
+| `src/modules/m8-abandon/` | Abandon signal detection (scaffolded) |
 | `src/schema/` | Zod schemas — session.ts is the API contract |
 | `src/security/` | Secrets scanner, .compassignore parser |
 | `registry/` | Community templates + hooks (static, no network) |
@@ -42,7 +46,7 @@ Phase 1 scope: M1 (compass init), M2 (compass preflight), M5 (compass retro), M9
 This is load-bearing. Read before touching any I/O code:
 
 - **Tier 1 data** (secrets, paths with usernames, API keys) must never leave the machine
-- `.compass/session.json` is always `.gitignore`d — enforce this in `compass init`
+- `.compass/session.json` must never be committed — `compass init` enforces this by creating `.compass/.gitignore` (protects `session.json`, logs, retros) and an empty `.compass/DO_NOT_COMMIT` marker so the folder stays visible as untracked rather than silently hidden
 - Before writing any file: run it through the secrets scanner in `src/security/scanner.ts`
 - `.compassignore` uses `.gitignore` syntax — do not invent new syntax
 - Telemetry is disabled by default. The opt-in flag is `compass.telemetry.enabled` in config. Check it before any outbound call
@@ -65,4 +69,4 @@ Before any session on this codebase:
 
 ## Current Phase
 
-Week 2 of design sprint. Building: `compass init` + `compass validate-claudemd`. Schema is the contract — changes to `src/schema/session.ts` require an RFC.
+Week 2 of design sprint. `compass init` and `compass validate-claudemd` are functional. Recent completions: select + Other questionnaire UX (Q3/Q5/Q6/Q14/Q15), inner `.compass/.gitignore` protection replacing root `.gitignore` patching. Next: M2 preflight and M5 retro implementation. Schema is the contract — changes to `src/schema/session.ts` require an RFC.
