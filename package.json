@@ -1,0 +1,53 @@
+{
+  "name": "claude-code-compass",
+  "version": "0.1.0",
+  "description": "The ESLint of Claude Code workflows — operationalizing best practices for Claude Code",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai",
+    "developer-tools",
+    "workflow",
+    "cli"
+  ],
+  "homepage": "https://github.com/suryadeevi-dev/claude-code-compass",
+  "bugs": {
+    "url": "https://github.com/suryadeevi-dev/claude-code-compass/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suryadeevi-dev/claude-code-compass.git"
+  },
+  "license": "MIT",
+  "author": "Surya Deevi <surya.deevi@gmail.com>",
+  "bin": {
+    "compass": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "registry"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "dev": "ts-node src/cli/index.ts",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "jest --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "chalk": "4.1.2",
+    "commander": "12.1.0",
+    "prompts": "2.4.2",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/prompts": "2.4.9",
+    "ts-node": "10.9.2",
+    "typescript": "5.5.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
